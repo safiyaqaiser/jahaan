@@ -1,0 +1,441 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap');
+
+:root {
+    --ivory: #f8f3e8;
+    --paper: #fffdf7;
+    --green: #294735;
+    --soft-green: #536f57;
+    --gold: #b8955a;
+    --ink: #716b5d;
+    --line: #dfd2ba;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--green);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+}
+
+.intro-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 15% 20%,
+            rgba(184, 149, 90, 0.13), transparent 35%),
+        radial-gradient(ellipse at 85% 80%,
+            rgba(83, 111, 87, 0.10), transparent 35%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(120, 98, 60, 0.018) 0px,
+            rgba(120, 98, 60, 0.018) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        var(--ivory);
+}
+
+.journal-page {
+    width: 100%;
+    max-width: 620px;
+    min-height: 490px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 38px 22px;
+    background:
+        radial-gradient(circle at 10% 15%,
+            rgba(184, 149, 90, 0.07), transparent 35%),
+        radial-gradient(circle at 90% 85%,
+            rgba(184, 149, 90, 0.06), transparent 30%),
+        var(--paper);
+    border: 1px solid var(--line);
+    box-shadow:
+        0 2px 3px rgba(38, 53, 43, 0.03),
+        0 18px 45px rgba(38, 53, 43, 0.08);
+    animation: pageAppear 1s ease both;
+}
+
+/* Fine inner border */
+
+.journal-page::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(184, 149, 90, 0.25);
+    pointer-events: none;
+}
+
+/* Top and bottom journal details */
+
+.top-line,
+.bottom-line {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #91846c;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.top-line {
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e9dfcc;
+}
+
+.bottom-line {
+    padding-top: 13px;
+    border-top: 1px solid #e9dfcc;
+    font-size: 8px;
+    letter-spacing: 1.4px;
+}
+
+/* Main title */
+
+.brand-section {
+    width: 100%;
+    text-align: center;
+    margin: 35px 0 20px;
+    animation: contentAppear 1.2s ease both;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(58px, 10vw, 82px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -3px;
+    color: var(--green);
+}
+
+.brand-name span {
+    color: var(--gold);
+}
+
+.tagline {
+    margin-top: 13px;
+    font-size: 11px;
+    line-height: 1.8;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    color: var(--soft-green);
+}
+
+.ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin: 23px auto 15px;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.ornament span {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+}
+
+.handwritten {
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    color: #8c7753;
+    transform: rotate(-2deg);
+}
+
+/* Passport stamps */
+
+.passport-stamp {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    outline: 1px dashed rgba(184, 149, 90, 0.65);
+    outline-offset: -6px;
+    text-align: center;
+    opacity: 0.88;
+}
+
+.stamp-top {
+    position: absolute;
+    top: 76px;
+    right: 38px;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    transform: rotate(12deg);
+}
+
+.stamp-star {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.stamp-top span:not(.stamp-star) {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.stamp-bottom {
+    position: absolute;
+    left: 38px;
+    bottom: 78px;
+    width: 125px;
+    height: 66px;
+    border-radius: 3px;
+    transform: rotate(-8deg);
+}
+
+.stamp-bottom span {
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.stamp-bottom strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* Journey animation */
+
+.journey-path {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 30px;
+    color: var(--gold);
+}
+
+.path-dot {
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+}
+
+.path-line {
+    width: 45px;
+    border-top: 1px dashed var(--gold);
+    opacity: 0.7;
+}
+
+.path-plane {
+    font-size: 18px;
+    animation: travel 2.5s ease-in-out infinite alternate;
+}
+
+/* Loading indicator */
+
+.loading-text {
+    margin-top: 25px;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    color: var(--soft-green);
+    animation: contentAppear 1.5s ease both;
+}
+
+.loading-line {
+    width: 160px;
+    height: 2px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: #e5dac5;
+}
+
+.loading-progress {
+    width: 35%;
+    height: 100%;
+    background: var(--gold);
+    animation: progress 2.5s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(14px) rotate(-1deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes contentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes travel {
+    from {
+        transform: translateX(-5px) rotate(-5deg);
+    }
+
+    to {
+        transform: translateX(5px) rotate(5deg);
+    }
+}
+
+@keyframes progress {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(400%);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .intro-container {
+        padding: 25px 16px;
+    }
+
+    .journal-page {
+        min-height: 440px;
+        padding: 22px 22px 18px;
+    }
+
+    .brand-section {
+        margin-top: 45px;
+    }
+
+    .brand-name {
+        font-size: 58px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .tagline {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .stamp-top {
+        top: 65px;
+        right: 22px;
+        width: 65px;
+        height: 65px;
+    }
+
+    .stamp-star {
+        font-size: 15px;
+    }
+
+    .stamp-top span:not(.stamp-star) {
+        font-size: 5px;
+    }
+
+    .stamp-bottom {
+        left: 22px;
+        bottom: 69px;
+        width: 100px;
+        height: 54px;
+    }
+
+    .stamp-bottom span {
+        font-size: 6px;
+    }
+
+    .stamp-bottom strong {
+        font-size: 12px;
+    }
+
+    .journey-path {
+        margin-bottom: 25px;
+    }
+
+    .path-line {
+        width: 30px;
+    }
+
+    .bottom-line {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 360px) {
+    .journal-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .stamp-top {
+        right: 15px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .brand-name {
+        font-size: 52px;
+    }
+
+    .stamp-bottom {
+        left: 15px;
+    }
+
+    .bottom-line {
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Respect reduced-motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

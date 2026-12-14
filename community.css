@@ -1,0 +1,378 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f6f1;
+    color: #26352b;
+}
+
+/* Navbar */
+.navbar {
+    min-height: 80px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid #eee9e0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 600;
+    color: #26352b;
+}
+
+.logo span,
+.footer-logo span {
+    color: #b58b5a;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #62665f;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #b58b5a;
+}
+
+.login-btn {
+    text-decoration: none;
+    background: #26352b;
+    color: #fff;
+    padding: 10px 19px;
+    border-radius: 24px;
+    font-size: 13px;
+}
+
+/* Page header */
+.community-header {
+    text-align: center;
+    padding: 70px 20px 48px;
+    background: #eee8dc;
+}
+
+.small-title {
+    color: #a47c50;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    margin-bottom: 14px;
+}
+
+.community-header h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: #26352b;
+}
+
+.community-header p:last-child {
+    color: #6f716a;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Main content */
+.community-container {
+    max-width: 850px;
+    margin: 42px auto;
+    padding: 0 20px;
+}
+
+/* Create post */
+.post-box {
+    background: #fff;
+    padding: 26px;
+    border: 1px solid #ece9e1;
+    border-radius: 16px;
+    margin-bottom: 38px;
+    box-shadow: 0 3px 14px rgba(38, 53, 43, 0.035);
+}
+
+.post-box h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.post-box textarea {
+    width: 100%;
+    min-height: 112px;
+    resize: vertical;
+    border: 1px solid #e1e3dc;
+    border-radius: 10px;
+    padding: 13px 14px;
+    background: #fcfcfa;
+    color: #26352b;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.post-box textarea:focus {
+    outline: none;
+    border-color: #a9b6a3;
+    background: #fff;
+}
+
+.post-box button {
+    margin-top: 13px;
+    background: #536f57;
+    color: #fff;
+    border: 1px solid #536f57;
+    padding: 10px 17px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.post-box button:hover {
+    background: #435b47;
+}
+
+/* Posts list */
+.section-title {
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.posts {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.post-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: #fff;
+    border: 1px solid #e9e8e1;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 2px 9px rgba(38, 53, 43, 0.035);
+    transition: box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+    box-shadow: 0 5px 15px rgba(38, 53, 43, 0.06);
+}
+
+.post-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    background: #f1eadf;
+    color: #a47c50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.post-user h3,
+.post-card h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #34483a;
+    margin: 0 0 3px;
+}
+
+.post-user span,
+.post-card small {
+    font-size: 12px;
+    color: #92958d;
+}
+
+.post-card > p {
+    color: #4c554d;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin-bottom: 14px;
+}
+
+/* Minimal buttons */
+.post-card button,
+.posts button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 32px;
+    padding: 6px 12px;
+    margin: 7px 6px 0 0;
+    background: transparent;
+    color: #536f57;
+    border: 1px solid #dce3da;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.post-card button:hover,
+.posts button:hover {
+    background: #f1f5ef;
+    color: #354b38;
+}
+
+.post-card .delete-btn {
+    color: #a66b66;
+    border-color: #eadbd9;
+}
+
+.post-card .delete-btn:hover {
+    background: #fbf0ef;
+    color: #a33c35;
+    border-color: #e7c4c0;
+}
+
+.post-card button:focus-visible,
+.posts button:focus-visible,
+.post-box button:focus-visible {
+    outline: 2px solid #a5b6a2;
+    outline-offset: 3px;
+}
+
+/* Search and comment inputs */
+#searchPosts {
+    width: 100%;
+    max-width: 450px;
+    margin: 10px 0 18px;
+}
+
+.posts input,
+.post-card input {
+    width: 100%;
+    padding: 11px 13px;
+    margin: 6px 0;
+    border: 1px solid #e5e9e2;
+    border-radius: 9px;
+    background: #fafbf9;
+    color: #26352b;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.posts input::placeholder,
+.post-card input::placeholder {
+    color: #999f96;
+}
+
+.posts input:focus,
+.post-card input:focus {
+    outline: none;
+    border-color: #a5b6a2;
+    background: #fff;
+}
+
+/* Comments container */
+.post-card > div p {
+    background: #f7f8f5;
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin: 7px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #465247;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 38px 20px;
+    background: #26352b;
+    color: #d0d4ce;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+}
+
+.copyright {
+    margin-top: 18px;
+    color: #aab1a8;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .community-header {
+        padding: 55px 20px 40px;
+    }
+
+    .community-container {
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+
+    .post-box {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .post-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .post-card {
+        padding: 15px;
+    }
+}

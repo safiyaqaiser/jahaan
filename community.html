@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jahaan - Community</title>
+
+    <link rel="stylesheet" href="community.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Jahaan<span>.</span></div>
+
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="experiences.html">Experiences</a>
+            <a href="community.html" class="active">Community</a>
+            <a href="about.html">About</a>
+        </div>
+
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+
+
+    <section class="community-header">
+        <p class="small-title">CONNECT • SHARE • DISCOVER</p>
+        <h1>Travel together.</h1>
+        <p>
+            Talk with fellow travellers, share your plans and discover new journeys.
+        </p>
+    </section>
+
+
+    <main class="community-container">
+
+        <div class="post-box">
+            <h2>Share something with travellers</h2>
+            <input
+        type="text"
+        id="userName"
+        placeholder="Enter your name"
+    />
+
+            
+
+   
+
+            <textarea
+                placeholder="Ask a question, share a travel idea or start a conversation..."
+            ></textarea>
+
+           <button type="button" onclick="addPost()">Post</button>
+        </div>
+
+
+        <h2 class="section-title">Traveller Community</h2>
+        <p id="postCount">Loading posts...</p>
+
+<input
+    type="text"
+    id="searchPosts"
+    placeholder="Search posts..."
+    oninput="searchCommunityPosts()"
+>
+
+
+
+
+        <div class="posts">
+
+            <div class="post-card">
+                <div class="post-user">
+                    <div class="avatar">S</div>
+                    <div>
+                        <h3>Safiya</h3>
+                        <span>Traveller</span>
+                    </div>
+                </div>
+
+                <p>
+                    Anyone travelling to Manali this December? 🏔️
+                    Looking for some beautiful places to explore!
+                </p>
+
+                <div class="post-actions">
+                    <button type="button">♡ Like</button>
+                    <button type="button">💬 Comment</button>
+                </div>
+            </div>
+
+
+            <div class="post-card">
+                <div class="post-user">
+                    <div class="avatar">A</div>
+                    <div>
+                        <h3>Aarav</h3>
+                        <span>Traveller</span>
+                    </div>
+                </div>
+
+                <p>
+                    Just came back from Jaipur! The local food and old city
+                    were absolutely amazing. ❤️
+                </p>
+
+                <div class="post-actions">
+                    <button type="button">♡ Like</button>
+                    <button type="button">💬 Comment</button>
+                </div>
+            </div>
+
+
+            <div class="post-card">
+                <div class="post-user">
+                    <div class="avatar">R</div>
+                    <div>
+                        <h3>Riya</h3>
+                        <span>Traveller</span>
+                    </div>
+                </div>
+
+                <p>
+                    What is your favourite peaceful destination in India? 🌿
+                    I am planning my next trip!
+                </p>
+
+                <div class="post-actions">
+                    <button type="button">♡ Like</button>
+                    <button type="button">💬 Comment</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <div class="footer-logo">Jahaan<span>.</span></div>
+        <p>Discover places. Experience moments. Create memories.</p>
+        <p class="copyright">© 2026 Jahaan. All rights reserved.</p>
+    </footer>
+    <script>
+async function loadPosts() {
+    try {
+        const response = await fetch("http://localhost:3000/api/community");
+        const posts = await response.json();
+
+        const postsContainer = document.querySelector(".posts");
+        postsContainer.innerHTML = "";
+        document.getElementById("postCount").textContent =
+    "Total posts: " + posts.length;
+
+        posts.forEach(post => {
+            const card = document.createElement("div");
+            card.className = "post-card";
+
+            const user = document.createElement("h3");
+            user.textContent = post.name;
+            const label = document.createElement("small");
+label.textContent = "Traveller";
+
+            const message = document.createElement("p");
+            message.textContent = post.message;
+
+            card.appendChild(user);
+            card.appendChild(label);
+            card.appendChild(message);
+
+const commentBox = document.createElement("input");
+commentBox.type = "text";
+commentBox.placeholder = "Write a comment...";
+const commentName = document.createElement("input");
+commentName.type = "text";
+commentName.placeholder = "Your name...";
+
+const commentButton = document.createElement("button");
+commentButton.textContent = "Comment";
+
+const comments = document.createElement("div");
+
+async function loadComments() {
+    const response = await fetch(
+        `http://localhost:3000/api/community/${post.id}/comments`
+    );
+
+    const savedComments = await response.json();
+    comments.innerHTML = "";
+
+    savedComments.forEach(item => {
+        const p = document.createElement("p");
+       p.textContent = `${item.name}: ${item.comment}`;
+        comments.appendChild(p);
+    });
+}
+
+commentButton.addEventListener("click", async () => {
+    const text = commentBox.value.trim();
+
+    if (!text) {
+        alert("Please write a comment first!");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:3000/api/community/${post.id}/comments`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+               body: JSON.stringify({
+    comment: text,
+    name: commentName.value.trim() || "Traveller"
+})
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not save comment");
+        }
+
+        commentBox.value = "";
+        await loadComments();
+    } catch (error) {
+        console.error(error);
+        alert("Could not save comment. Check the server.");
+    }
+});
+card.appendChild(commentName);
+
+card.appendChild(commentBox);
+card.appendChild(commentButton);
+card.appendChild(comments);
+
+loadComments().catch(console.error);
+
+
+
+
+const likeButton = document.createElement("button");
+likeButton.textContent = "♡ Like";
+
+likeButton.addEventListener("click", () => {
+    if (likeButton.textContent === "♡ Like") {
+        likeButton.textContent = "❤️ Liked";
+    } else {
+        likeButton.textContent = "♡ Like";
+    }
+});
+
+card.appendChild(likeButton);
+
+            const date = document.createElement("small");
+
+date.textContent = new Date(post.created_at).toLocaleString();
+
+card.appendChild(date);
+
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete";
+deleteButton.classList.add("delete-btn");
+
+deleteButton.addEventListener("click", async () => {
+    if (!confirm("Are you sure you want to delete this post?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:3000/api/community/${post.id}`,
+            { method: "DELETE" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Delete failed");
+        }
+
+        await loadPosts();
+    } catch (error) {
+        console.error(error);
+        alert("Could not delete the post.");
+    }
+});
+
+card.appendChild(deleteButton);
+
+            postsContainer.appendChild(card);
+        });
+    } catch (error) {
+        console.error("Could not load community posts:", error);
+    }
+}
+
+async function addPost() {
+    const textarea = document.querySelector(".post-box textarea");
+    const nameInput = document.querySelector("#userName");
+
+    const name = nameInput.value.trim();
+    const message = textarea.value.trim();
+
+    if (!name) {
+        alert("Please enter your name!");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:3000/api/community", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                message: message
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not add post");
+        }
+
+        textarea.value = "";
+        nameInput.value = "";
+        await loadPosts();
+        alert("Your post was added!");
+    } catch (error) {
+        console.error(error);
+        alert("Could not add post. Check that your server is running.");
+    }
+}
+
+loadPosts();
+function searchCommunityPosts() {
+    const searchText = document
+        .getElementById("searchPosts")
+        .value.toLowerCase();
+        const cards = document.querySelectorAll(".post-card");
+    let found = 0;
+
+    cards.forEach(card => {
+        if (card.textContent.toLowerCase().includes(searchText)) {
+            card.style.display = "block";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    let message = document.getElementById("noPostsMessage");
+
+    if (!message) {
+        message = document.createElement("p");
+        message.id = "noPostsMessage";
+        document.querySelector(".posts").appendChild(message);
+    }
+
+    message.textContent = found === 0 ? "No posts found." : "";
+}
+
+    
+
+</script>
+    
+</body>
+</html>

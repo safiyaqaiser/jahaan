@@ -1,0 +1,302 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore | Jahaan</title>
+    <link rel="stylesheet" href="explore.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="home.html" class="logo">Jahaan<span>.</span></a>
+
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="explore.html" class="active">Explore</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="community.html">Community</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <a href="login.html" class="login-btn">Login ↗</a>
+</nav>
+
+<main>
+    <section class="explore-hero">
+        <div class="hero-copy">
+            <p class="eyebrow">✦ YOUR NEXT CHAPTER AWAITS ✦</p>
+            <h1>The world is<br><span>your storybook.</span></h1>
+            <p class="hero-text">
+                From quiet mountain escapes to colourful streets,
+                discover places that stay with you long after you leave.
+            </p>
+
+            <a href="#destinations" class="hero-btn">Turn the page ↓</a>
+            <p class="handwritten">Somewhere new is calling...</p>
+        </div>
+
+        <div class="hero-postcard">
+            <div class="postcard-image"></div>
+            <div class="postcard-stamp">POST<br><span>✦</span><br>CARD</div>
+            <div class="postcard-caption">
+                <span>WISH YOU WERE HERE</span>
+                <span>JOURNAL No. 001</span>
+            </div>
+            <p class="handwritten postcard-note">Collect moments, not things ♡</p>
+        </div>
+
+        <div class="hero-bottom">
+            <span>JOURNAL ENTRY No. 01</span>
+            <span>THE DESTINATION COLLECTION ↘</span>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <p class="section-label">✦ FIND YOUR PLACE ✦</p>
+        <h2>Where shall we go?</h2>
+        <p class="search-subtitle">A destination for every kind of dream.</p>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text" id="destinationSearch"
+                   placeholder="Try Jaipur, mountains, beaches...">
+            <button type="button" id="searchButton">Explore</button>
+        </div>
+
+        <div class="categories">
+            <button class="category active" data-category="all">All places</button>
+            <button class="category" data-category="culture">🏛 Culture</button>
+            <button class="category" data-category="nature">🌿 Nature</button>
+            <button class="category" data-category="adventure">🏔 Adventure</button>
+            <button class="category" data-category="beach">🏖 Beaches</button>
+        </div>
+    </section>
+
+    <section class="places" id="destinations">
+        <div class="places-heading">
+            <div>
+                <p class="section-label">✦ POSTCARDS FROM INDIA ✦</p>
+                <h2>Places to fall for.</h2>
+            </div>
+            <p id="destinationCount">06 destinations</p>
+        </div>
+
+        <div class="place-grid" id="placeGrid">
+
+            <article class="place-card" data-category="culture"
+                     data-search="jaipur rajasthan palace pink city culture history">
+                <div class="place-image jaipur">
+                    <span class="tag">01 · Culture</span>
+                    <button class="heart" type="button"
+                            aria-label="Save Jaipur to favourites"
+                            aria-pressed="false">♡</button>
+                </div>
+                <div class="place-info">
+                    <p class="location">RAJASTHAN, INDIA</p>
+                    <h3>Jaipur</h3>
+                    <p class="description">Pink streets, royal palaces and colourful bazaars full of stories.</p>
+                    <div class="card-bottom">
+                        <span>For the culture lover</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="place-card" data-category="adventure"
+                     data-search="manali himachal mountains snow trekking adventure">
+                <div class="place-image manali">
+                    <span class="tag">02 · Adventure</span>
+                    <button class="heart" type="button"
+                            aria-label="Save Manali to favourites"
+                            aria-pressed="false">♡</button>
+                </div>
+                <div class="place-info">
+                    <p class="location">HIMACHAL PRADESH, INDIA</p>
+                    <h3>Manali</h3>
+                    <p class="description">Mountain air, winding roads and adventures among the clouds.</p>
+                    <div class="card-bottom">
+                        <span>For the adventurer</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="place-card" data-category="beach"
+                     data-search="goa beach sea coast sunset relaxation">
+                <div class="place-image goa">
+                    <span class="tag">03 · Beach</span>
+                    <button class="heart" type="button"
+                            aria-label="Save Goa to favourites"
+                            aria-pressed="false">♡</button>
+                </div>
+                <div class="place-info">
+                    <p class="location">GOA, INDIA</p>
+                    <h3>Goa</h3>
+                    <p class="description">Golden sunsets, sea breezes and days that move a little slower.</p>
+                    <div class="card-bottom">
+                        <span>For the free spirit</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="place-card" data-category="nature"
+                     data-search="kerala backwaters greenery nature peaceful forest">
+                <div class="place-image kerala">
+                    <span class="tag">04 · Nature</span>
+                    <button class="heart" type="button"
+                            aria-label="Save Kerala to favourites"
+                            aria-pressed="false">♡</button>
+                </div>
+                <div class="place-info">
+                    <p class="location">KERALA, INDIA</p>
+                    <h3>Kerala</h3>
+                    <p class="description">Quiet backwaters, lush green landscapes and peaceful escapes.</p>
+                    <div class="card-bottom">
+                        <span>For the nature lover</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="place-card" data-category="adventure"
+                     data-search="ladakh mountains monasteries road trip adventure">
+                <div class="place-image ladakh">
+                    <span class="tag">05 · Adventure</span>
+                    <button class="heart" type="button"
+                            aria-label="Save Ladakh to favourites"
+                            aria-pressed="false">♡</button>
+                </div>
+                <div class="place-info">
+                    <p class="location">LADAKH, INDIA</p>
+                    <h3>Ladakh</h3>
+                    <p class="description">Dramatic mountain passes, peaceful monasteries and open roads.</p>
+                    <div class="card-bottom">
+                        <span>For the explorer</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="place-card" data-category="nature"
+                     data-search="rishikesh uttarakhand river mountains yoga rafting">
+                <div class="place-image rishikesh">
+                    <span class="tag">06 · Nature</span>
+                    <button class="heart" type="button"
+                            aria-label="Save Rishikesh to favourites"
+                            aria-pressed="false">♡</button>
+                </div>
+                <div class="place-info">
+                    <p class="location">UTTARAKHAND, INDIA</p>
+                    <h3>Rishikesh</h3>
+                    <p class="description">River views, mountain calm and a little adventure along the Ganges.</p>
+                    <div class="card-bottom">
+                        <span>For the mindful traveller</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="no-results" id="noResults" hidden>
+            No destinations found. Try another search. ✦
+        </p>
+    </section>
+
+    <section class="travel-note">
+        <span class="note-star">✦</span>
+        <p class="section-label">A LITTLE REMINDER</p>
+        <h2>Every place has a story.<br><span>Go find yours.</span></h2>
+        <p>Take the road that makes you curious. Your next favourite memory might be waiting there.</p>
+        <a href="experiences.html" class="hero-btn">Discover experiences ↗</a>
+        <p class="handwritten note-signature">Happy wandering, traveller ♡</p>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-top">
+        <div>
+            <a href="home.html" class="footer-logo">Jahaan<span>.</span></a>
+            <p class="handwritten">The world is full of stories.</p>
+        </div>
+        <div class="footer-links">
+            <a href="home.html">Home</a>
+            <a href="experiences.html">Experiences</a>
+            <a href="community.html">Community</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Jahaan. All rights reserved.</span>
+        <span>DISCOVER · EXPLORE · EXPERIENCE</span>
+    </div>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("destinationSearch");
+    const searchButton = document.getElementById("searchButton");
+    const categoryButtons = document.querySelectorAll(".category");
+    const cards = document.querySelectorAll(".place-card");
+    const count = document.getElementById("destinationCount");
+    const noResults = document.getElementById("noResults");
+
+    let selectedCategory = "all";
+
+    function filterDestinations() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const matchesSearch =
+                card.dataset.search.includes(searchText);
+            const matchesCategory =
+                selectedCategory === "all" ||
+                card.dataset.category === selectedCategory;
+
+            const show = matchesSearch && matchesCategory;
+            card.hidden = !show;
+
+            if (show) visibleCount++;
+        });
+
+        count.textContent =
+            visibleCount.toString().padStart(2, "0") +
+            (visibleCount === 1 ? " destination" : " destinations");
+
+        noResults.hidden = visibleCount !== 0;
+    }
+
+    searchButton.addEventListener("click", filterDestinations);
+
+    searchInput.addEventListener("input", filterDestinations);
+
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") filterDestinations();
+    });
+
+    categoryButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            categoryButtons.forEach(item => item.classList.remove("active"));
+            button.classList.add("active");
+            selectedCategory = button.dataset.category;
+            filterDestinations();
+        });
+    });
+
+    document.querySelectorAll(".heart").forEach(button => {
+        button.addEventListener("click", () => {
+            const isSaved = button.getAttribute("aria-pressed") === "true";
+            button.setAttribute("aria-pressed", String(!isSaved));
+            button.classList.toggle("saved", !isSaved);
+            button.textContent = isSaved ? "♡" : "♥";
+        });
+    });
+</script>
+
+</body>
+</html>

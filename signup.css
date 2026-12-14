@@ -1,0 +1,210 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: #26352b;
+    background: #f8f3e8;
+    min-height: 100vh;
+}
+
+.signup-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    background:
+        radial-gradient(circle at 10% 15%, #e9dec8, transparent 35%),
+        radial-gradient(circle at 90% 85%, #e5dcc7, transparent 35%),
+        #f8f3e8;
+}
+
+.signup-box {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 38px 32px;
+    background: #fffdf8;
+    border: 1px solid #d9ccb4;
+    box-shadow: 10px 12px 0 rgba(184, 149, 90, 0.12),
+                0 15px 40px rgba(38, 53, 43, 0.10);
+    animation: fadeIn 0.6s ease;
+}
+
+.signup-box::before {
+    content: "JAHAAN ✦";
+    position: absolute;
+    top: -19px;
+    right: 22px;
+    padding: 9px 13px;
+    border: 2px solid #b8955a;
+    border-radius: 50%;
+    color: #b8955a;
+    background: #f8f3e8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transform: rotate(8deg);
+}
+
+.signup-logo {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    font-weight: 700;
+    color: #294735;
+}
+
+.signup-logo span {
+    color: #b8955a;
+}
+
+.journal-note {
+    margin: 5px 0 22px;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: #536f57;
+}
+
+.signup-box h1 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 500;
+    color: #294735;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #766f60;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.signup-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.signup-box label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #294735;
+}
+
+.signup-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 17px;
+    border: 1px solid #d9ccb4;
+    border-radius: 3px;
+    background: #fcf9f1;
+    color: #26352b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.signup-box input:focus {
+    border-color: #536f57;
+    box-shadow: 0 0 0 3px rgba(83, 111, 87, 0.10);
+}
+
+.signup-box input::placeholder {
+    color: #a39a89;
+}
+
+.signup-box button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: 1px solid #294735;
+    border-radius: 3px;
+    background: #294735;
+    color: #fffdf8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.signup-box button:hover {
+    background: #536f57;
+    transform: translateY(-2px);
+}
+
+.login-text {
+    margin-top: 23px;
+    text-align: center;
+    color: #766f60;
+    font-size: 13px;
+}
+
+.login-text a {
+    color: #294735;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid #b8955a;
+    padding-bottom: 2px;
+}
+
+.login-text a:hover {
+    color: #b8955a;
+}
+
+.signup-footer {
+    margin-top: 25px;
+    padding-top: 16px;
+    border-top: 1px solid #e6dcc9;
+    text-align: center;
+    color: #8c816e;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .signup-container {
+        padding: 30px 18px;
+    }
+
+    .signup-box {
+        padding: 35px 24px 28px;
+    }
+
+    .signup-logo {
+        font-size: 33px;
+    }
+
+    .signup-box h1 {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
